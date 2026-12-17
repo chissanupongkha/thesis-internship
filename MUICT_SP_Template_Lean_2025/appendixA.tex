@@ -1,0 +1,222 @@
+%!TEX root = Main.tex
+
+\appendix{User Manual}
+
+\label{apd:AppendixA}
+This appendix contains the user manual, sample letters produced by the system, usage scenarios, and the link to the source code.
+
+
+\section{Using the System}
+\label{apd:manual}
+\begin{enumerate}[leftmargin=*]
+  \item Login. Fill in the username and password in the fields, then click ``Log In''.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/01_login.png}
+    \caption{Login page}
+    \label{fig:apx-01_login}
+  \end{figure}
+  \item At the landing page, the Upload Excel page is shown. This is where document generation starts. Click ``Choose File'', select the file exported from the Google Form, and press ``Upload \& preview''.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/02_upload.png}
+    \caption{Upload Excel page}
+    \label{fig:apx-02_upload}
+  \end{figure}
+  \item The system checks the file and lists every row with its status (Ready, Need your check, or Cannot import). The ready rows are already ticked. Untick the rows you do not want, then press the ``Import selected rows'' button at the bottom. Nothing is saved before this step.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/03_select_rows.png}
+    \caption{Row selection before import}
+    \label{fig:apx-03_select_rows}
+  \end{figure}
+  \item After the import, the system brings you to the preview page, which shows the imported data. Press ``Preview'' at the end of a row to see the details of that request.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/04_preview.png}
+    \caption{Preview page}
+    \label{fig:apx-04_preview}
+  \end{figure}
+  \item On this page there are two panels. The left panel shows the data of the document, which can be edited (press ``Save \& Re-generate'' after a change). The right panel shows the document that will be generated.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/05_record_detail.png}
+    \caption{Request detail page}
+    \label{fig:apx-05_record_detail}
+  \end{figure}
+  \item Go back to the preview page and tick the requests. Press ``Download selected (.ZIP)'' and choose the format: Word (.DOCX) or PDF (.PDF). The letters are downloaded as one ZIP file.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/06_download_dialog.png}
+    \caption{Download dialog}
+    \label{fig:apx-06_download_dialog}
+  \end{figure}
+  \item After the documents are signed, scan them and name each file with the student ID. Open ``Signed papers'', choose the files, and press ``Upload signed PDFs (match by file name)''. The system matches each file name to a request.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/07_signed_empty.png}
+    \caption{Signed papers page before upload}
+    \label{fig:apx-07_signed_empty}
+  \end{figure}
+  \item After the upload, the matched requests show ``Signed'' and the status ``Ready to send''. Tick the students, check the recipient e-mail, and press ``Send Emails to Selected''.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/08_signed_uploaded.png}
+    \caption{Signed papers page after upload}
+    \label{fig:apx-08_signed_uploaded}
+  \end{figure}
+  \item The user can also edit the e-mail message. Open ``Email templates'' in the menu, change the subject and the message, and press ``Save''.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/15_email_templates.png}
+    \caption{E-mail templates page}
+    \label{fig:apx-15_email_templates}
+  \end{figure}
+\end{enumerate}
+
+\section{Creating a Template}
+\label{apd:template}
+\begin{enumerate}[leftmargin=*]
+  \item Open ``Document templates''. Each letter shows the template in use; if no template is active, the built-in layout is used. Press ``Update template'' to change an existing letter, or ``Create template'' to add a new letter type.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/11_templates.png}
+    \caption{Document templates page}
+    \label{fig:apx-11_templates}
+  \end{figure}
+  \item After pressing ``Create template'', fill in the name of the new letter type, choose the Word (.docx) file that contains the placeholders, and press ``Create''.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/12_template_create_form.png}
+    \caption{Create template form}
+    \label{fig:apx-12_template_create_form}
+  \end{figure}
+  \item The page ``Map template fields'' opens. Match each placeholder in the Word file to a column or data field, then press ``Save mapping''.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/13_after_create.png}
+    \caption{Map template fields page}
+    \label{fig:apx-13_after_create}
+  \end{figure}
+  \item Press ``Activate template'' to start using the new template. The wording of each letter in the Google Form is matched to a letter type in ``Letter type mapping''; wording that is not recognized appears in the yellow box, where you choose its letter type and press ``Map''.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/14_letter_types.png}
+    \caption{Letter type mapping}
+    \label{fig:apx-14_letter_types}
+  \end{figure}
+\end{enumerate}
+
+\section{Tracking Documents}
+\label{apd:tracking}
+This section allows the user to track the requests of the students and to check the status of each student.
+
+\begin{enumerate}[leftmargin=*]
+  \item Open ``Request status''. The page shows each registered student and whether a request was sent. Use the filters at the top to search by subject, semester, status, or student.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/16_request_status.png}
+    \caption{Request status page}
+    \label{fig:apx-16_request_status}
+  \end{figure}
+  \item Click the name of a student to open the document status, which shows the progress of the letter step by step.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/17_document_status.png}
+    \caption{Document status page}
+    \label{fig:apx-17_document_status}
+  \end{figure}
+  \item To track students, add the student information by uploading a file or by filling in the system form in ``Students''.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/18_students.png}
+    \caption{Students page}
+    \label{fig:apx-18_students}
+  \end{figure}
+  \item Add the subjects by filling in the form in ``Subjects''.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/19_subjects.png}
+    \caption{Subjects page}
+    \label{fig:apx-19_subjects}
+  \end{figure}
+  \item Open ``Reports'' to see the numbers of the requests, and download them as Excel or Word.
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/20_reports.png}
+    \caption{Reports page}
+    \label{fig:apx-20_reports}
+  \end{figure}
+\end{enumerate}
+
+\section{Sample Output Letters}
+\label{apd:samples}
+Figures~\ref{fig:apx-sample_confirm} and~\ref{fig:apx-sample_request} show letters generated by the system from the demonstration data. All student names and student IDs are fictitious. Each letter is produced from the active Word template and converted to PDF.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/sample_confirm.png}
+  \caption{Sample Student Referral Letter generated by the system}
+  \label{fig:apx-sample_confirm}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/sample_request.png}
+  \caption{Sample Request Letter for Internship Placement generated by the system}
+  \label{fig:apx-sample_request}
+\end{figure}
+
+\section{Usage Scenarios}
+\label{apd:scenarios}
+Figure~\ref{fig:apx-scenarios} shows four scenarios of how the system is used, and Table~\ref{tab:apx-scenarios} describes each of them.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{MUICT_SP_Template_Lean_2025/figures/appendixA/scenarios.png}
+  \caption{Usage scenarios of the system}
+  \label{fig:apx-scenarios}
+\end{figure}
+
+\begingroup
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{table}[H]
+\centering
+\caption{Description of the usage scenarios}
+\label{tab:apx-scenarios}
+\begin{tabularx}{\linewidth}{|>{\hsize=0.4\hsize\raggedright\arraybackslash}X|>{\hsize=1.0\hsize\raggedright\arraybackslash}X|>{\hsize=1.6\hsize\raggedright\arraybackslash}X|}
+\hline
+\textbf{No.} & \textbf{Scenario} & \textbf{Description and expected result} \\ \hline
+S1 & The letter template changes; staff can edit it &
+The faculty changes the wording or layout of a letter. Staff open ``Document templates'', upload the new Word file, match each placeholder to a data field, and activate the template. New letters follow the latest template without any change to the program. \\ \hline
+S2 & A student asks about the progress of a request &
+The student asks whether the request has reached the next step. Staff open ``Request status'', find the student, and open the document status to see the progress step by step. Staff then tell the student the current status. \\ \hline
+S3 & A student has not yet sent a request &
+Staff see in ``Request status'' that some students have not sent a request, using the filters for subject, semester, and status. Staff ask these students to check and send their request, and the student submits it. \\ \hline
+S4 & A student enters wrong data or is not in the system &
+The student fills in a wrong student ID or subject code, or a student who is not registered in the system. The system detects the problem and warns the staff, and the row is marked ``Need your check'' or ``Cannot import''. Staff ask the student to correct the data. \\ \hline
+\end{tabularx}
+\end{table}
+\endgroup
+
+\section{Source Code}
+\label{apd:install}
+The source code of the system is available at {\Urlmuskip=0mu plus 1mu\url{https://github.com/chissanupongkha/internship-document-website}}.

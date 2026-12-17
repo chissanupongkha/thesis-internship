@@ -1,0 +1,223 @@
+%TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+% Original Doc by Dr. Karin Sumongkayothin
+% Last updated by Dr. Jidapa Kraisangka
+
+\documentclass[12pt, a4paper]{book}
+
+\newcommand{\thesisCoadv}{}
+
+%====== Core Packages ========================
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{ifthen}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage{rotating}
+\usepackage{needspace} 
+\usepackage{listings}
+\usepackage{multirow}
+\usepackage{lipsum}
+\usepackage{enumitem}
+\usepackage{caption} 
+\usepackage{subcaption}
+\captionsetup{compatibility=false}
+\usepackage{amssymb}
+\usepackage{pifont}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage{float}
+\usepackage{lscape}
+\usepackage{adjustbox}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{url}
+\usepackage{pdflscape}
+\usepackage{afterpage}  
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+% กำหนดรูปแบบให้ภาษา Dart
+\lstdefinelanguage{Dart}{
+  keywords={abstract, as, assert, async, await, break, case, catch, class, const, continue, default, do, dynamic, else, enum, export, extends, external, factory, false, final, finally, for, get, if, implements, import, in, is, late, library, mixin, new, null, operator, part, required, rethrow, return, set, static, super, switch, sync, this, throw, true, try, typedef, var, void, while, with, yield},
+  morekeywords={[2]int, double, String, bool, List, Map, Set},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[l]{///},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]"
+}
+
+%====== Algorithm Packages ===================
+\usepackage{algorithmic} 
+\usepackage[ruled,vlined]{algorithm2e}
+
+%====== Thesis Style =========================
+\usepackage{muictthesis}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Set listing options 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\lstset{
+	columns=fullflexible,
+	float=h,
+	frame=single,
+	basicstyle=\fontsize{10}{10}\selectfont\ttfamily,
+	breaklines=true,
+	postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+	belowcaptionskip=8pt
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Set path directory of figures 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\graphicspath{{./figures/chap1/}{./figures/chap2/}{./figures/chap3/}}
+
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1.1pt   
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Thesis Meta Data
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Thesis Title 
+\newcommand{\thesisTitle}{Non-Intrusive Carbon Tracker Based on Travel Mode Detection}
+% FIXED: Changed from empty {} to placeholder text to prevent the line-ending error
+\newcommand{\thesisTitleTH}{}
+
+% Thesis Keywords
+\newcommand{\thesisKeywords}{Keyword1 \slash Keyword2 \slash Keyword3}
+
+% Author name
+\newcommand{\thesisFirstTitleName}{MR.} 
+\newcommand{\thesisFirstAuthorName}{Chissanupong}
+\newcommand{\thesisFirstAuthorLastName}{Khamnung}
+\newcommand{\thesisFirstTitleNameTH}{นาย}
+\newcommand{\thesisFirstAuthorNameTH}{ชิษณุพงศ์}
+\newcommand{\thesisFirstAuthorLastNameTH}{คำนึง}
+\newcommand{\thesisFirstAuthorID}{6588138}
+\newcommand{\thesisFirstAuthorBP}{Bangkok, Thailand}
+\newcommand{\thesisFirstAuthorHC}{High School, Year}
+
+% Degree
+\newcommand{\thesisDegree}{Bachelor of Science}
+\newcommand{\thesissubDegree}{Information and Communication Technology}
+
+% Academic year
+\newcommand{\thesisAcademicYear}{2025}
+\newcommand{\thesisGradYear}{2025}
+
+% Department
+\newcommand{\thesisDep}{Faculty of Information and Communication Technology}
+
+% University
+\newcommand{\thesisUni}{Mahidol University}
+
+% Advisor
+\newcommand{\thesisAdv}{Dr. Srisupa Palakvangsa Na Ayudhya}
+% FIXED: Filled in placeholder name to make sure the internal cover arrays match up perfectly
+\newcommand{\thesisAdvTH}{ดร.ศรีสุภา ปาลกะวงศ์ ณ อยุธยา}
+
+
+
+
+
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 1fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\setlength{\textfloatsep}{14pt plus 2pt minus 4pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\headheight}{14.5pt}
+%===========================================================
+\begin{document}
+
+\renewcommand{\thelstlisting}{\thechapter.\arabic{lstlisting}}
+
+\makeatletter
+\makeatother
+
+%====== Cover Page ===========================
+\coverpage
+%====== Acknowledgement ======================
+\input{acknowledgement.tex}
+
+%====== Abstract =============================
+\input{abstract.tex}
+
+\newpage
+
+\fancyhead[r]{\thepage}
+\fancyfoot{}
+
+%====== Table of Contents ====================
+\tableofcontents
+\newpage
+
+%\lstlistoflistings
+\addtocontents{toc}{\vspace*{0.7\baselineskip}}
+
+%====== Main Matter ==========================
+\mainmatter
+
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+\fancyhead[L]{\ifthenelse{\isodd{\value{page}}}{Faculty of ICT, Mahidol Univ.}{}}
+
+\fancyhead[R]{\ifthenelse{\isodd{\value{page}}}{B.Sc. (ICT)~/~\thepage}{\leftmark~/~\thepage}}
+
+%====== Chapters =============================
+
+\input{chap1}
+\clearpage
+
+% Uncomment this when you are ready to include Chapter 2 comparison structures
+% \input{chap2}
+% \clearpage
+
+\input{chap3}
+\clearpage
+
+\input{chap4}
+\clearpage
+
+\input{chap5}
+\clearpage
+
+\input{chap6}
+\clearpage
+
+\input{chap7}
+\clearpage
+
+%====== Bibliography =========================
+
+\bibliographystyle{muict}
+
+\nocite{*}
+
+\bibliography{reference}
+\clearpage
+
+%====== Appendix & AI Statement ==============
+
+\input{AIstatement}
+
+\input{appendixA}
+\clearpage
+
+\end{document}

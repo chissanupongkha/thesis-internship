@@ -1,0 +1,148 @@
+\chapter{Implementation}
+\label{Ch:Implementation}
+
+\section{Hardware and System Environment}
+\label{sec:impl-env}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Hardware and Operating System}
+    \begin{itemize}
+        \item Computer (used by staff to access the system)
+        \begin{itemize}
+            \item A minimum of 1.6 GHz CPU
+            \item A minimum of 4 GB RAM
+            \item Windows 10, macOS 11, or Linux, or newer
+            \item An internet connection
+        \end{itemize}
+        \item Development machine
+        \begin{itemize}
+            \item MacBook Air (M2, 2022)
+            \item 10-core CPU and 16 GB of memory
+        \end{itemize}
+    \end{itemize}
+    \item \textbf{Software}
+    \begin{itemize}
+        \item Visual Studio Code
+        \item Git and GitHub
+        \item Render (hosting service)
+    \end{itemize}
+\end{itemize}
+
+
+\newpage
+\section{Implementation Guide and Techniques}
+\label{sec:impl-guide}
+
+\subsection{Implementation of pandas to Read and Normalize the Spreadsheet Data}
+\label{sec:impl-pandas}
+Pandas is a Python library for data manipulation and analysis. Its main structure is the DataFrame, which holds tabular data in rows and columns and can be created directly from a CSV or Excel file. In this project, pandas is used to reads the spreadsheet that is exported from the internship request form, and the normalization is written as Python functions of the system.
+
+The first step is to read the uploaded file into a DataFrame. Every cell is read as text to prevent pandas from using wrong datatype. Next, a tuple of accepted column names is defined for each field of the request form. Then, the rows of the DataFrame are processed one by one. A row without a student ID will be skipped and the number of times that the same student has requested the same letter type for the same course and semester is counted. The whole original row is also kept in the record, so that no column of the file is lost. Finally, the records of one file are saved together by one \texttt{bulk\_create} call, and the user is moved to the preview page (Listing~\ref{lst:read-rows}).
+
+\begin{lstlisting}[language=Python,caption={Reading rows into records (views.py, upload)},label={lst:read-rows}]
+for i, row in enumerate(df.to_dict(orient='records')):
+    s_id = _get_val(row, *H_STUDENT_ID)      # tries each header alias
+    if not s_id:
+        continue                             # skip rows without student ID
+    sem_val = _get_semester_from_period(_get_val(row, *H_PERIOD))
+    # ... company, contact, position, times counter ...
+    records.append(StudentRecord(batch=batch, student_id=s_id,
+                                 semester=sem_val, times=times_val,
+                                 data=row))  # keep the full raw row
+StudentRecord.objects.bulk_create(records)
+\end{lstlisting}
+
+This code creates one \texttt{StudentRecord} for each valid row of the file and saves all of them to the database with a single query.
+
+\newpage
+\subsection{Implementation of docxtpl and python-docx to Generate Letters from Templates}
+\label{sec:impl-docxtpl}
+Template-based document generation is a technique in which the fixed text of a document is written once, and the changing data are inserted automatically. Docxtpl is a Python library that applies this technique to Word files. It uses the Jinja2 template engine, so a normal Word document that contains placeholders, such as \texttt{\{\{ student\_name \}\}}, can be filled with data. Python-docx is a Python library that creates and edits Word files by code, and it is used to build a letter from the beginning when no template is used. LibreOffice is a free and open-source office suite, and its headless mode converts a Word file to PDF without opening a window.
+
+The first step is to prepare the Word file that is used as a template. The letter is written in a normal Word document, and the placeholders are placed where the data of each student will appear. Next, the function \texttt{generate\_for\_row} creates one letter from one student record. The function chooses the layout in one of three ways: a template chosen by the staff, the built-in layout, or the active template of the letter type when nothing is chosen. If a template chosen by the staff fails to render, the system reports an error for that record instead of switching to another layout (Listing~\ref{lst:choose-layout}).
+
+\begin{lstlisting}[language=Python,caption={Choosing the source of the layout (docgen.py, generate\_for\_row)},label={lst:choose-layout}]
+if template_obj is not None:        # staff chose a template
+    custom_buf = render_with_template(template_obj, row, kind, ref_no)
+elif force_builtin:                 # staff chose the built-in layout
+    custom_buf = None
+else:                               # automatic: active template
+    custom_buf = _try_user_template(row, kind, ref_no)
+
+if custom_buf:
+    return custom_buf, f"{kind}_{safe_id}_{safe_name}.docx"
+# otherwise fall back to build_confirm_letter / build_request_letter / ...
+\end{lstlisting}
+
+This code returns the filled Word file when a template is used. When no template is used, the letter is built from the beginning by python-docx.
+
+Then, the data that are sent to the template are prepared by the function \newline\texttt{\_build\_template\_context}. The data include the reference number, the current date in the Thai Buddhist year, the faculty and dean details, and the information of the student. After that, every other column of the spreadsheet row is added to the same dictionary (Listing~\ref{lst:context}).
+
+\begin{lstlisting}[language=Python,caption={Building the data for a template (docgen.py, \_build\_template\_context)},label={lst:context}]
+context = {
+    'ref_no': f"<document code> / {ref_no}",
+    'date_th': date_th,             # current date, Buddhist era
+    'student_id': student_id, 'company': company, 'period': ...,
+    'excel': r_dict,                # the whole raw row
+    # ... other system and student values ...
+}
+for raw_k, raw_v in r_dict.items(): # merge every raw spreadsheet column
+    if raw_k and raw_k not in context and raw_v is not None:
+        context[raw_k] = str(raw_v).strip()
+\end{lstlisting}
+
+This code allows a template to use a column of the form that the system does not know in advance, without a change in the program.
+
+After the template is filled, the function \texttt{apply\_thai\_font\_fix} sets the Thai font and language in the whole document, so that the Word file and the PDF file look the same. Finally, the letters of the selected rows are packed into one ZIP file. For the Word format, each document is written directly into the ZIP file. For the PDF format, each document is saved in a temporary folder, and LibreOffice is called in headless mode to convert all the files with one command. The converted files are added to the ZIP file, and an error is recorded for a file that cannot be converted. The conversion has a time limit of 90 seconds.
+
+\newpage
+\subsection{Field Mapping Model Using Django ORM}
+\label{sec:impl-mapping}
+Django ORM (Object-Relational Mapping) is the part of the Django framework that allows database tables to be defined as Python classes and used without writing SQL. A field mapping is a record that connects a placeholder in a template to a source of data. In this project, it is stored in a Django model named \texttt{TemplateFieldMapping}. Each record stores the template, the placeholder name, the source type (data field, static text, or not mapped) and the source value.
+
+The first step is the upload of a Word template. The system replaces the previous template of the same letter type and sets the new template as inactive. Then, docxtpl reads all placeholder names from the Word file, and one mapping record is created for each placeholder. The source of every new record is set to \emph{not mapped} (Listing~\ref{lst:upload-template}).
+
+\begin{lstlisting}[language=Python,caption={Uploading a template and detecting placeholders (views.py, template\_upload)},label={lst:upload-template}]
+template_obj, created = LetterTemplate.objects.update_or_create(
+    letter_type=letter_type,
+    defaults={'name': f.name, 'file': f, 'is_active': False})
+template_obj.field_mappings.all().delete()
+detected = extract_fields_from_docx(template_obj.file)   # docxtpl variables
+for tag in detected.get('template_variables') or []:
+    TemplateFieldMapping.objects.get_or_create(
+        template=template_obj, placeholder=tag)
+\end{lstlisting}
+
+Next, the staff open the mapping page and choose one source for each placeholder: a data field, a static text, or not mapped. The data fields are the standard fields of the system and the fields of the request form.
+
+When a letter is generated, the function \texttt{\_resolve\_mapped\_context} uses the mappings to fill the placeholders. For a data field, the value is searched in three steps: first in the standard system values, second in the original spreadsheet row with the exact column name, and third in the original row without considering the capital letters (Listing~\ref{lst:resolve}).
+
+\newpage
+\begin{lstlisting}[language=Python,caption={Resolving a mapped value (docgen.py, \_resolve\_mapped\_context)},label={lst:resolve}]
+for mapping in mappings:
+    if mapping.source_type == mapping.SOURCE_STATIC:
+        context[mapping.placeholder] = mapping.source_value
+    elif mapping.source_type == mapping.SOURCE_FIELD:
+        key = mapping.source_value.strip()
+        val = base_context.get(key)             # 1) standard field
+        if val is None or not str(val).strip():
+            val = r_dict.get(key, '')           # 2) raw column, exact name
+        if not str(val or '').strip():
+            for header, v in r_dict.items():    # 3) raw column, any case
+                if str(header).strip().lower() == key.lower():
+                    val = v; break
+        context[mapping.placeholder] = str(val or '').strip()
+\end{lstlisting}
+
+Finally, a guard prevents a template from being activated while any placeholder is still unmapped. This ensures that every placeholder has a data source before the template is used, so the letters do not have empty places (Listing~\ref{lst:activate}).
+
+\begin{lstlisting}[language=Python,caption={Activation guard (views.py, template\_activate)},label={lst:activate}]
+unmapped = template_obj.field_mappings.filter(
+    source_type=TemplateFieldMapping.SOURCE_UNMAPPED).count()
+if unmapped:
+    messages.error(request,
+        f"Can't activate - {unmapped} placeholder(s) still unmapped.")
+    return redirect('letters:template_mapping', template_id=template_obj.id)
+\end{lstlisting}
+
+This code stops the activation and returns the staff to the mapping page with a message that shows how many placeholders are still unmapped.

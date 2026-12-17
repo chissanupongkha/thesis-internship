@@ -1,0 +1,81 @@
+
+\chapter{Background}
+\section{Overview of Document Automation}
+To solve the repititive task in creating document and increase effectiveness in the organization. there are works that is match to this project. this area is Document Automation.
+
+
+\section{Description of Document Automation}
+From \cite{glaser2020legal}, author define Document Automation as a  the trend of applying software solutions to automate the generation of documents.  document automation is a category of software that design for document creation. it  is designed for increased productivity in document work by automatically combining  data from multiple  sources and assembling documents that conform to predefined templates\cite{achachlouei2021document}.
+
+
+
+
+\section{Benefit of Document Automation}
+Document Automation brings efficiency to the document process. it can reduce time consuming for generating data. also reduce human error like wrong input, format. it ensure that every work will in the same standard, format.
+\section{Related Work}
+\subsection{PandaDoc}
+PandaDoc is a Document Management platform for business to manage document workflow. it create document and template, track, send the digital document. another feature is embleded electronic signature for approvals. while it has feature that can fill the project requirement, it limit the features for free version\cite{pandadoc_product_overview}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{MUICT_SP_Template_Lean_2025/figures/chap2/Sample101.PNG}
+    \caption{Caption}
+    \label{fig:placeholder}
+\end{figure}
+\subsection{FileHold}
+ FileHold is a Document Management System (DMS) designed to help organizations store, organize, search, manage, and control digital documents. It provides features such as document indexing, metadata, version control, access permissions, approval workflows, and document templates. FileHold also supports document assembly, where information stored as document metadata can be inserted into predefined Word templates to create standardized documents. This makes FileHold useful for organizations that need to manage large numbers of documents while maintaining consistent formats and controlled workflows. eventhough FileHold can create standardized documents. it unable to generate from a data.\cite{filehold_standard_features}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{MUICT_SP_Template_Lean_2025/figures/chap2/Sample101.PNG}
+    \caption{Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\subsection{LogicalDOC}
+ LogicalDOC is an open-source document management system that provides functions for storing, organizing, searching, and managing documents, together with workflow and metadata management. It also provides Forms Management, which allows users to define fields and use those fields in document layouts to generate documents with input data. while it has feature that can fill the project requirement, it has cost for accessing this featureerty\cite{logicaldoc_document_management}
+
+
+\subsection{Web-based Document Management System in university\cite{nagrama2024web}}
+This paper presents the design and implementation of a web-based Electronic Document Management System (EDMS) which enhances the process in university diploma thesis applications. It is Developed to replace traditional paper-based procedures that create administrative bottlenecks and communication barriers, the application is built with the Laravel PHP framework, MySQL, Bootstrap, jQuery, and PHPWord. The platform allows students to submit project proposals online, automatically recommends suitable thesis mentors and examination committees, provides dynamic multilingual localization, and includes an academic event manager for scheduling public defenses.  The study showed that transitioning physical thesis workflows into an automated web portal significantly reduces administrative burden, reduces processing delays, and improves collaboration between students, professors, and university administrators\cite{prebreza2021study}
+
+\subsection{Designing a Web-Based Internship Information System for
+Vocational High Schools\cite{hardison2025designing}}
+This project proposed a web-based internship
+information system for Field Work Practice (FWP) in vocational high
+schools. The system is used to manage student registration, partner
+company and placement data, internship schedules, and supervisor
+assignment, and to track student progress throughout the internship.
+There is four main user in this system composed with administrators, teachers, students and industry partners. Teachers evaluate and give feedback on student
+activities, industry partners validate student work, and the system
+sends automatic notifications to remind users of schedules and
+deadlines. The system was developed using the prototype model, which
+consists of listening to customers, building and revising a mock-up,
+and customer test-driving, and it was tested with black-box testing.
+The authors reported that all tested functions worked as expected.
+
+
+\newpage
+\subsection{Development of a Web-Based Student Internship Application
+Using Laravel Framework and Waterfall Model\cite{nugraha2023development}}
+This project developed a web-based student
+internship information system using the Laravel framework and the
+waterfall model. The system supports the whole internship process:
+students register for an internship and attach the acceptance letter
+from the company, record daily activities in a logbook, submit the
+final report, and register for the final presentation. Internship
+coordinators validate registrations, assign supervising lecturers, and
+schedule examiners, while lecturers check logbooks and reports. The
+design is documented with an entity relationship diagram, a use case
+diagram, and activity diagrams. the are also evaulation from user. the system erre test by 30 user by using a five-point Likert scale gave scores between 87\%
+and 91\% for validation, function, usability, system performance, and
+interface. These scores measure user satisfaction, and the system
+requires users to upload documents themselves rather than generating
+them.
+
+
+\section{Technology Used}
+\subsection{Django}
+Django is a Python-based web framework used to develop web applications. It provides built-in features such as URL routing, database interaction through its Object-Relational Mapping (ORM), user authentication, form handling, security mechanisms, and an administrative interface. For this project, Django is suitable because the system requires multiple data-processing functions, including receiving student and internship information, validating the submitted data, generating documents from templates, and managing document records. Using Django's ORM also allows the application to interact with PostgreSQL through Python models rather than requiring SQL queries for every database operation. Another advantage is Django's built-in security features, such as protection against common web vulnerabilities, which helps reduce the amount of security functionality that needs to be implemented manually.\cite{aws_django}
+
+\subsection{PostgreSQL}
+PostgreSQL has earned a strong reputation for its proven architecture, reliability, data integrity, robust feature set, extensibility, and the dedication of the open source community behind the software to consistently deliver performant and innovative solutions. PostgreSQL runs on all major operating systems, has been ACID-compliant since 2001, and has powerful add-ons such as the popular PostGIS geospatial database extender. It is no surprise that PostgreSQL has become the open source relational database of choice for many people and organizations.\cite{postgresql_about}

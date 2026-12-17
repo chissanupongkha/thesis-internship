@@ -1,0 +1,152 @@
+\chapter{Testing and Evaluation}
+\label{Ch:Testing and Evaluation}
+This chapter shows the system testing. It is composed of the results of the unit test and the integration test.
+
+\section{Unit Test }
+The unit tests verify that each module of the system performs as expected. The modules are based on the structure chart in Chapter~3. Each test case is checked with the result \emph{pass} or \emph{fail}.
+\begin{table}[htbp]
+    \caption{Unit Test}
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\tabcolsep}{4pt}
+    \small
+    \begin{tabularx}{\linewidth}{|>{\hsize=0.6\hsize\raggedright\arraybackslash}X|>{\hsize=1.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.5\hsize\centering\arraybackslash}X|}
+        \hline
+        \textbf{Task group} & \textbf{Condition test} & \textbf{Result} \\ \hline
+        \multicolumn{3}{|l|}{\textbf{User and Account Management}} \\  \hline
+        \multirow{4}{=}{Login and logout} &  User can log in with valid account and password & Pass \\ \cline{2-3}
+         & User cannot log in with a wrong username or password & Pass \\ \cline{2-3}
+         & User cannot log in with an expired account & Pass \\ \cline{2-3}
+         & A user can log out from the system & Pass \\ \hline
+        \multirow{3}{=}{Account management} & An administrator can create an account with a role and an expiry date & Pass \\ \cline{2-3}
+         & An administrator can edit or deactivate an account & Pass \\ \cline{2-3}
+         & A staff account cannot open the account management page & Pass \\ \hline
+        \multirow{2}{=}{Activity log} & The system records login and each change made by a user & Pass \\ \cline{2-3}
+         & The log can be filtered by user and by action & Pass \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \caption{Unit Test 2}
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\tabcolsep}{4pt}
+    \small
+    \begin{tabularx}{\linewidth}{|>{\hsize=0.6\hsize\raggedright\arraybackslash}X|>{\hsize=1.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.5\hsize\centering\arraybackslash}X|}
+        \hline
+        \textbf{Task group} & \textbf{Condition test} & \textbf{Result} \\ \hline
+        \multicolumn{3}{|l|}{\textbf{Import Excel Data}} \\ \hline
+        \multirow{2}{=}{Upload file} & The system accepts CSV and Excel (.xls, .xlsx) files & Pass \\ \cline{2-3}
+         & The system rejects other file types and an empty file & Pass \\ \hline
+        \multirow{2}{=}{Column matching} & The columns of the file are matched with the fields of a request &  \\ \cline{2-3}
+         & The letter type of each row is detected from the form answer & Pass \\ \hline
+        \multirow{3}{=}{Data checking} & A duplicate request is flagged & Pass \\ \cline{2-3}
+         & A student who is not registered in the subject is flagged &  \\ \cline{2-3}
+         & A row with an invalid or missing period is flagged & \\ \hline
+        \multirow{2}{=}{Save records} & Only the rows chosen by the user are saved as student records & Pass \\ \cline{2-3}
+         & The preview shows the saved records of the uploaded batch & Pass \\ \hline
+        \multicolumn{3}{|l|}{\textbf{Subjects and Students}} \\ \hline
+        \multirow{3}{=}{Subjects} & A user can add and edit a subject & Pass\\ \cline{2-3}
+         & A subject that has started cannot be deleted & Pass \\ \cline{2-3}
+         & Subjects can be imported from a CSV or Excel file & Pass \\ \hline
+        \multirow{3}{=}{Students} & A user can add, edit and delete a student & Pass \\ \cline{2-3}
+         & Students and their registrations can be imported from a file & Pass \\ \cline{2-3}
+         & A student can be registered in more than one subject & Pass \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \caption{Unit Test 3}
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\tabcolsep}{4pt}
+    \small
+    \begin{tabularx}{\linewidth}{|>{\hsize=0.6\hsize\raggedright\arraybackslash}X|>{\hsize=1.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.5\hsize\centering\arraybackslash}X|}
+        \hline
+        \textbf{Task group} & \textbf{Condition test} & \textbf{Result} \\ \hline
+        \multicolumn{3}{|l|}{\textbf{Template, Letter Type and Settings}} \\ \hline
+        \multirow{2}{=}{Upload and create template} & A user can upload a template that has placeholders & Pass \\ \cline{2-3}
+         & A user can create a template from the built-in letter layout & Pass \\ \hline
+        \multirow{2}{=}{Edit template} & A user can edit the text of a template in the browser & Pass \\ \cline{2-3}
+         & Saving a change creates a new version and keeps the old version & \\ \hline
+        \multirow{2}{=}{Map placeholders} & Each placeholder can be mapped to a field of the request form & Pass \\ \cline{2-3}
+         & The system shows how many tags are mapped & Pass \\ \hline
+        \multirow{2}{=}{Activate version} & Only one version of a letter type is active at a time & Pass \\ \cline{2-3}
+         & A user can return to an earlier version & Pass \\ \hline
+        \multirow{3}{=}{Letter type and settings} & A user can create a letter type and the words that identify it & Pass \\ \cline{2-3}
+         & A user can edit the e-mail message of each letter type & Pass \\ \cline{2-3}
+         & A user can change the logo and the letter settings & Pass \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \caption{Unit Test 4}
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\tabcolsep}{4pt}
+    \small
+    \begin{tabularx}{\linewidth}{|>{\hsize=0.6\hsize\raggedright\arraybackslash}X|>{\hsize=1.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.5\hsize\centering\arraybackslash}X|}
+        \hline
+        \textbf{Task group} & \textbf{Condition test} & \textbf{Result} \\ \hline
+        \multicolumn{3}{|l|}{\textbf{Generate Letters}} \\ \hline
+        \multirow{3}{=}{Generate document} & The system generates a DOCX letter for each selected record & Pass \\ \cline{2-3}
+         & The system converts the DOCX letter to PDF for preview & Pass \\ \cline{2-3}
+         & The letter uses the active template, or the built-in layout when none is active & Pass \\ \hline
+        Reference number & Each letter receives a running reference number that is not repeated & Pass \\ \hline
+        \multirow{2}{=}{Download} & A user can download one letter as DOCX or PDF & Pass \\ \cline{2-3}
+         & A user can download many letters as a ZIP file & Pass \\ \hline
+        \multicolumn{3}{|l|}{\textbf{Review and Edit Requests}} \\ \hline
+        \multirow{2}{=}{Edit request} & A user can edit the data of a request and regenerate the letter & Pass \\ \cline{2-3}
+         & A change of the place or period is saved in the change history & Pass \\ \hline
+        Add request & A user can add a request by hand instead of uploading a file & Pass \\ \hline
+        Replace letter & A user can upload an edited DOCX to replace a generated letter & Pass \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \caption{Unit Test 5}
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\tabcolsep}{4pt}
+    \small
+    \begin{tabularx}{\linewidth}{|>{\hsize=0.6\hsize\raggedright\arraybackslash}X|>{\hsize=1.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.5\hsize\centering\arraybackslash}X|}
+        \hline
+        \textbf{Task group} & \textbf{Condition test} & \textbf{Result} \\ \hline
+        \multicolumn{3}{|l|}{\textbf{Signed Letters and E-mail}} \\ \hline
+        \multirow{3}{=}{Upload signed letter} & A user can upload many signed PDFs and the system matches them to records by file name & Pass \\ \cline{2-3}
+         & A user can attach a signed PDF to a chosen student & Pass \\ \cline{2-3}
+         & A file with a name that does not match is reported & Pass \\ \hline
+        \multirow{3}{=}{Send e-mail} & A user can edit the recipient before sending & Pass \\ \cline{2-3}
+         & The system sends the e-mail with the signed letter attached to the selected students & Pass \\ \cline{2-3}
+         & The sent time is saved and the status changes to e-mail sent & Pass \\ \hline
+        \multicolumn{3}{|l|}{\textbf{Status Tracking and Reports}} \\ \hline
+        \multirow{2}{=}{Request status} & The status page lists each registered student and whether a request was sent & Pass \\ \cline{2-3}
+         & The list can be filtered by subject, semester, status and student & Pass \\ \hline
+        \multirow{2}{=}{Reports} & The report shows the number of requests by status & Pass \\ \cline{2-3}
+         & The report can be downloaded as Excel and Word files & Pass \\ \hline
+    \end{tabularx}
+\end{table}
+
+\clearpage
+\section{Integration Test}
+The integration test verifies that the modules work together in the real workflow of the internship letters.
+
+\begin{table}[htbp]
+    \caption{Integration Test}
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\tabcolsep}{4pt}
+    \small
+    \begin{tabularx}{\linewidth}{|>{\hsize=0.6\hsize\raggedright\arraybackslash}X|>{\hsize=1.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.5\hsize\centering\arraybackslash}X|}
+        \hline
+        \textbf{Task group} & \textbf{Condition test} & \textbf{Result} \\ \hline
+        \multicolumn{3}{|l|}{\textbf{Integration scenarios}} \\ \hline
+        Log in and import & After login, a user can upload a Google Form file and save the chosen rows & Pass \\ \hline
+        Import and generate & Records that are saved from an uploaded file can be generated as letters & Pass \\ \hline
+        Template and generate & After a new template version is activated, the next generated letter uses it & Pass \\ \hline
+        Subjects and import & A student registered in a subject is accepted, and one who is not registered is flagged during import & Pass \\ \hline
+        Generate, sign and send & A generated letter can be printed, uploaded as a signed PDF, and sent by e-mail to the student & Pass \\ \hline
+        Status and report & The status page and the report change after a letter is signed and after it is e-mailed & Pass \\ \hline
+        User and activity log & An action made by a user appears in the activity log with that user's name & Pass \\ \hline
+    \end{tabularx}
+\end{table}
